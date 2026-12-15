@@ -678,8 +678,8 @@ function openA(a){
   renderPayRows(a&&Array.isArray(a.pays)?a.pays:[]);
   $('aDef').checked=!!a&&defAcc()===a;
   $('aTitle').textContent=a?'계좌 수정 · 잔액 업데이트':'계좌 추가';$('aBtn').textContent=a?'저장':'계좌 추가';
-  $('aform').classList.add('open');$('aName').focus({preventScroll:true});
-  $('aform').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('aform').classList.add('open');if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  setTimeout(()=>{const t=$('aform').getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,t),behavior:'smooth'})},80);
 }
 const closeA=()=>{aEdit=null;$('aform').classList.remove('open')};
 
